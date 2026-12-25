@@ -91,7 +91,7 @@
     \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{#1}{\color{dark-grey}\small , #2} & {\color{dark-grey}\small #3}\\
       \small{#4} & \\
-    \end{tabular*}\vspace{-6pt}
+    \end{tabular*}\vspace{-10pt}
 }
 
 \newcommand{\resumeSubSubheading}[2]{
@@ -139,8 +139,9 @@
   \resumeSubHeadingListStart
     \school{University of Pennsylvania}{Philadelphia, PA}{Expected May 2028}{\textit{Master of Applied Science in Computer Science, AI concentration;} GPA: 4.0}
     \school{The University of Chicago, Booth School of Business}{Chicago, IL}{June 2025}{\textit{Master in Management, Data Analytics concentration}}
+    \school{Indiana University East}{Richmond, IN}{}{\textit{Bachelor's in Mathematics}}
     \school{Kenyon College}{Gambier, OH}{May 2024}{\textit{Bachelor of Arts, Economics and Chinese}}
-  \resumeSubHeadingListEnd
+  \resumeSubHeadingListEnd\vspace{5pt}
 
 %-----------PROJECTS-----------
 \section{PROJECTS}
@@ -173,7 +174,7 @@
 %-----------EXPERIENCE-----------
 \section{EXPERIENCE}
   \resumeSubHeadingListStart
-    \school{Cape Property Pros}{Dennis, MA}{June 2025 -- Fall 2026}{\textit{Software Engineer (sole developer)} $|$ \small{Python, PostgreSQL, OpenAI API, QuickBooks \& Gmail APIs}}
+    \school{Cape Property Pros}{Dennis, MA}{June 2025 -- Fall 2026}{\textit{Software Engineer (sole developer)} $|$ \small{Python, PostgreSQL, OpenAI API, QuickBooks \& Gmail APIs}}\vspace{2pt}
       \resumeItemListStart
         \resumeItem{Saved $\sim$\textbf{10 hours/week} by building a Python GPT pipeline that extracted f{}ields from $\sim$\textbf{250 invoices/month} at \textbf{95\% accuracy}, validated them against a Pydantic schema, and synced them to QuickBooks Online}
         \resumeItem{Consolidated Gmail and QuickBooks Online API data into a single PostgreSQL store with async batch ETL, eliminating manual lookups across the two systems}
