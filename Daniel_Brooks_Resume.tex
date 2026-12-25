@@ -30,20 +30,15 @@
 \definecolor{dark-grey}{gray}{0.3}
 \definecolor{text-grey}{gray}{.08}
 \definecolor{linkblue}{rgb}{0.039,0.40,0.76}
-\hypersetup{colorlinks=true, urlcolor=linkblue, linkcolor=linkblue, citecolor=linkblue}
+\hypersetup{colorlinks=true, urlcolor=text-grey, linkcolor=text-grey, citecolor=text-grey}
 
 \DeclareRobustCommand{\ebseries}{\fontseries{eb}\selectfont}
 \DeclareTextFontCommand{\texteb}{\ebseries}
 
-% custom underline
-\usepackage{contour}
+% underlined links: one copy of the text, so that software reads it once
 \usepackage[normalem]{ulem}
 \renewcommand{\ULdepth}{1.8pt}
-\contourlength{0.8pt}
-\newcommand{\myuline}[1]{%
-  \uline{\phantom{#1}}%
-  \llap{\contour{white}{#1}}%
-}
+\newcommand{\myuline}[1]{\uline{#1}}
 
 % custom font: helvetica-style
 \usepackage{tgheros}
@@ -60,8 +55,8 @@
 \addtolength{\oddsidemargin}{-0.5in}
 \addtolength{\evensidemargin}{0in}
 \addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.6in}
-\addtolength{\textheight}{1.15in}
+\addtolength{\topmargin}{-.68in}
+\addtolength{\textheight}{1.3in}
 
 \urlstyle{same}
 
@@ -72,8 +67,8 @@
 % sans serif sections
 \titleformat {\section}{
     \bfseries \vspace{2pt} \raggedright \large
-}{}{0em}{}[\color{light-grey} {\titlerule[2pt]} \vspace{-3pt}]
-\titlespacing*{\section}{0pt}{7pt}{4pt}
+}{}{0em}{}[\color{light-grey} {\titlerule[2pt]} \vspace{-2pt}]
+\titlespacing*{\section}{0pt}{6pt}{4pt}
 
 %-------------------------
 % Custom commands
@@ -89,6 +84,14 @@
       \textbf{#1} & {\color{dark-grey}\small #2}\vspace{1pt}\\
       \textit{#3} & {\color{dark-grey} \small #4}\\
     \end{tabular*}\vspace{-4pt}
+}
+
+\newcommand{\school}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1}{\color{dark-grey}\small , #2} & {\color{dark-grey}\small #3}\\
+      \small{#4} & \\
+    \end{tabular*}\vspace{-6pt}
 }
 
 \newcommand{\resumeSubSubheading}[2]{
@@ -112,7 +115,7 @@
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 \newcommand{\resumeItemListStart}{\begin{itemize}[topsep=1pt, itemsep=0pt]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{0pt}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 \color{text-grey}
 
@@ -131,6 +134,14 @@
     \\ \vspace{-3pt}
 \end{center}
 
+%-----------EDUCATION-----------
+\section{EDUCATION}
+  \resumeSubHeadingListStart
+    \school{University of Pennsylvania}{Philadelphia, PA}{Expected May 2028}{\textit{Master of Applied Science in Computer Science (formerly MCIT), AI concentration;} GPA: 4.0}
+    \school{The University of Chicago, Booth School of Business}{Chicago, IL}{June 2025}{\textit{Master in Management, Data Analytics concentration}}
+    \school{Kenyon College}{Gambier, OH}{May 2024}{\textit{Bachelor of Arts, Economics and Chinese}}
+  \resumeSubHeadingListEnd
+
 %-----------PROJECTS-----------
 \section{PROJECTS}
     \resumeSubHeadingListStart
@@ -138,23 +149,23 @@
       \resumeProjectHeading
           {\textbf{Peeky} $|$ \small{Rust, ONNX, cpal, Claude API} $|$ \href{https://getpeeky.ai}{\myuline{getpeeky.ai}} $|$ \href{https://github.com/danielbusnz/Peeky}{\myuline{GitHub}}}{}
           \resumeItemListStart
-            \resumeItem{Built and shipped Peeky, a cross-platform voice-controlled AI assistant now serving \textbf{10 active users}, delivering \textbf{sub-2-second latency} from spoken command to on-screen action}
-            \resumeItem{Cut command latency to \textbf{as low as 1.2s} by training a small on-device classifier that matches the Claude API at \textbf{92\% accuracy}, routing locally to skip a \textbf{$\sim$1s} cloud HTTP call; backed by an eval harness and \textbf{50 tests} in CI}
-            \resumeItem{Interviewed a user to pinpoint onboarding friction, then reworked the first-run flow to make setup faster and simpler}
+            \resumeItem{Shipped a cross-platform voice-controlled AI assistant to \textbf{10 active users}, turning a spoken command into an on-screen action in \textbf{under 2 seconds}}
+            \resumeItem{Cut command latency to \textbf{as low as 1.2s} by training an on-device intent classif{}ier that matches the Claude API at \textbf{92\% accuracy}, routing commands locally to skip a \textbf{$\sim$1s} cloud call; covered by an eval harness and \textbf{50 tests} in CI}
           \resumeItemListEnd
 
       \resumeProjectHeading
-          {\textbf{Hindsight} $|$ \small{Python, pandas, OpenAI API, Claude API} $|$ \href{https://github.com/danielbusnz/hindsight}{\myuline{GitHub}}}{}
+          {\textbf{Galaxy} $|$ \small{T{}ypeScript, WebGPU, WGSL, Claude Code} $|$ \href{https://danielbusnz.github.io/galaxy/}{\myuline{Live demo}} $|$ \href{https://github.com/danielbusnz/galaxy}{\myuline{GitHub}}}{}
           \resumeItemListStart
-            \resumeItem{Built a test harness that grades LLM forecasters only on data from after their training cutoff, so real skill can be told apart from the model just remembering what already happened}
-            \resumeItem{Wrote the stats layer (walk-forward backtests, bootstrapped confidence intervals, permutation tests) and used it to show \textbf{gpt-4o-mini has no real trading edge}}
+            \resumeItem{Built a real-time galaxy of \textbf{1 million stars and planets} that pull on each other, simulated and drawn on the GPU at \textbf{60~fps} on a laptop, in the browser with no runtime libraries}
+            \resumeItem{Made the heaviest physics about \textbf{3x faster} and doubled the star count by sorting stars in GPU memory and spreading slow-changing work across frames, on top of Barnes-Hut gravity}
+            \resumeItem{Modeled black holes that shred star clusters and bend light by \textbf{general relativity}, a Big Bang from \textbf{Planck satellite measurements}, and stars that die as supernovae and pulsars}
           \resumeItemListEnd
 
       \resumeProjectHeading
-          {\textbf{Timemachine} $|$ \small{Go, REST API, Wayback Machine, LLM synthesis} $|$ \href{https://github.com/danielbusnz/timemachine}{\myuline{GitHub}}}{}
+          {\textbf{Desk Timers} $|$ \small{JavaScript, WebGL, GLSL, Claude Code} $|$ \href{https://danielbusnz.github.io/desk-timers/}{\myuline{Live demo}} $|$ \href{https://github.com/danielbusnz/desk-timers}{\myuline{GitHub}}}{}
           \resumeItemListStart
-            \resumeItem{Built a research API in \textbf{Go} that answers any question as of a past date, removing the lookahead bias that invalidates historical LLM evaluations (the same data-leakage problem Hindsight measures, solved at the data layer)}
-            \resumeItem{Enforces a hard cutoff at query time (drops any document newer than the as-of date), pulls sources from the Wayback Machine as they looked then, synthesizes one LLM answer, and caches immutably; shipped v1 with CI}
+            \resumeItem{Built interactive 3D replicas of two Pomodoro desk timers with working dials and buttons, in one of{}f{}line f{}ile}
+            \resumeItem{Used custom GLSL shaders for ray-marched soft shadows, drawing a 2048x1536 frame in about \textbf{15 ms} on an M4}
           \resumeItemListEnd
 
     \resumeSubHeadingListEnd
@@ -162,25 +173,21 @@
 %-----------EXPERIENCE-----------
 \section{EXPERIENCE}
   \resumeSubHeadingListStart
-
-    \resumeSubheading
-      {Cape Property Pros $|$ \small{Python, PostgreSQL, OpenAI API, QuickBooks \& Gmail APIs}}{June 2025 -- Present}
-      {Software Engineer (sole developer)}{Dennis, MA}
+    \school{Cape Property Pros}{Dennis, MA}{June 2025 -- Fall 2026}{\textit{Software Engineer (sole developer)} $|$ \small{Python, PostgreSQL, OpenAI API, QuickBooks \& Gmail APIs}}
       \resumeItemListStart
-        \resumeItem{Saved $\sim$\textbf{10 hours/week} by building a Python GPT pipeline that extracts fields from $\sim$\textbf{250 invoices/month} at \textbf{95\% accuracy}, validates against a Pydantic schema, and syncs to QuickBooks Online}
-        \resumeItem{Unified Gmail and QuickBooks Online API data into one PostgreSQL store via async batch ETL, ending siloed manual lookups}
-        \resumeItem{Cut error rate \textbf{15\%} and removed \textbf{100+ duplicate records} with RapidFuzz fuzzy matching and hash-based deduplication}
+        \resumeItem{Saved $\sim$\textbf{10 hours/week} by building a Python GPT pipeline that extracted f{}ields from $\sim$\textbf{250 invoices/month} at \textbf{95\% accuracy}, validated them against a Pydantic schema, and synced them to QuickBooks Online}
+        \resumeItem{Consolidated Gmail and QuickBooks Online API data into a single PostgreSQL store with async batch ETL, eliminating manual lookups across the two systems}
+        \resumeItem{Reduced the error rate by \textbf{15\%} and removed \textbf{100+ duplicate records} using RapidFuzz fuzzy matching and hash-based deduplication}
       \resumeItemListEnd
-
   \resumeSubHeadingListEnd
 
-%-----------OPEN SOURCE-----------
+%-----------VOLUNTEER-----------
 \section{VOLUNTEER}
     \resumeSubHeadingListStart
       \resumeProjectHeading
           {\textbf{CutePetsBoston} $|$ \small{Python, Instagram Graph API} $|$ Code for Boston}{Dec 2025 -- Present}
           \resumeItemListStart
-            \resumeItem{Shipped an automated Python pipeline that posts an adoptable dog twice daily via the Instagram Graph API, driving follower engagement; \textbf{500+ posts} delivered to date at \textbf{100\% uptime}}
+            \resumeItem{Automated adoption outreach with a Python pipeline that posts an adoptable dog twice daily through the Instagram Graph API; \textbf{500+ posts} delivered to date at \textbf{100\% uptime}}
           \resumeItemListEnd
     \resumeSubHeadingListEnd
 
@@ -188,33 +195,19 @@
 \section{SKILLS}
  \begin{itemize}[leftmargin=0in, label={}]
     \small{\item{
-     \textbf{Languages}{: Python, Go, Rust, TypeScript, SQL}\vspace{2pt} \\
-     \textbf{AI/ML}{: eval harnesses, fine-tuning (SetFit), ONNX / on-device inference, Claude API, OpenAI API, Claude Code}\vspace{2pt} \\
+     \textbf{Languages}{: Python, Go, Rust, T{}ypeScript, SQL}\vspace{2pt} \\
+     \textbf{AI/ML}{: eval harnesses, f{}ine-tuning (SetFit), ONNX / on-device inference, Claude API, OpenAI API, Claude Code}\vspace{2pt} \\
      \textbf{Data}{: pandas, NumPy, scikit-learn}\vspace{2pt} \\
      \textbf{Backend \& Infra}{: FastAPI, REST APIs, PostgreSQL, asyncio, Docker, CI/CD}
     }}
  \end{itemize}
 
-%-----------EDUCATION-----------
-\section{EDUCATION}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {University of Pennsylvania}{Expected May 2028}
-      {Master of Science in Computer Science (MAS-CS), in progress}{Philadelphia, PA}
-    \resumeSubheading
-      {The University of Chicago, Booth School of Business}{June 2025}
-      {Master in Management, Data Analytics Concentration}{Chicago, IL}
-    \resumeSubheading
-      {Kenyon College}{May 2024}
-      {Bachelor of Arts, Economics and Chinese Language and Literature; GPA: 3.5}{Gambier, OH}
-  \resumeSubHeadingListEnd
-
 %-----------ATHLETICS-----------
 \section{ATHLETICS}
  \begin{itemize}[leftmargin=0in, label={}]
     \small{\item{
-     \textbf{NCAA Division III Swimming} -- Kenyon and UChicago \\
-     5x National Champion, 5x First-Team All-American, 3x Scholar All-American, US Open Qualifier
+     \textbf{NCAA Division III Swimming} $|$ Kenyon and UChicago \\
+     5x National Champion, 5x First-T{}eam All-American, 3x Scholar All-American, US Open Qualif{}ier
     }}
  \end{itemize}
 
